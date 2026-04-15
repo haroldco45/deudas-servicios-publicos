@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deudas Servicios Públicos — Ley 1564 de 2012</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap');
+
+  :root {
+    --verde:    #00C853;
+    --verde-d:  #007B33;
+    --verde-xl: #E8F5E9;
+    --naranja:  #FF6D00;
+    --negro:    #0A0F0D;
+    --gris:     #1C231E;
+    --gris-m:   #4A5450;
+    --gris-c:   #B0BDB8;
+    --blanco:   #F4FAF6;
+    --rojo:     #D32F2F;
+    --azul:     #1565C0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--negro);
+    color: var(--blanco);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    background: linear-gradient(135deg, var(--verde-d) 0%, #004D25 50%, var(--negro) 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent, transparent 40px,
+      rgba(0,200,83,.04) 40px, rgba(0,200,83,.04) 80px
+    );
+  }
+  .header-inner {
+    position: relative; z-index: 1;
+    max-width: 900px; margin: 0 auto;
+    padding: 36px 20px 28px;
+    text-align: center;
+  }
+  .badge-ley {
+    display: inline-block;
+    background: var(--verde);
+    color: var(--negro);
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 700; font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 5px 14px; border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 5vw, 48px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  header h1 span { color: var(--verde); }
+  .header-sub {
+    font-size: 15px; color: var(--gris-c); font-weight: 300;
+    max-width: 540px; margin: 0 auto 22px;
+    line-height: 1.5;
+  }
+  .reloj {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,0,0,.4); border: 1px solid rgba(0,200,83,.3);
+    border-radius: 8px; padding: 8px 18px;
+    font-size: 13px; color: var(--verde); font-weight: 600;
+    letter-spacing: 1px;
+  }
+  .reloj-dot { width: 7px; height: 7px; border-radius: 50%;
+    background: var(--verde); animation: blink 1.2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+  /* ===== NAV TABS ===== */
+  .nav-wrap {
+    background: var(--gris);
+    border-bottom: 1px solid rgba(0,200,83,.15);
+    position: sticky; top: 0; z-index: 100;
+  }
+  nav {
+    max-width: 900px; margin: 0 auto;
+    display: flex; overflow-x: auto; scrollbar-width: none;
+    gap: 2px; padding: 0 10px;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: none;
+    background: none; border: none;
+    color: var(--gris-c); font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px; font-weight: 600;
+    padding: 14px 18px;
+    cursor: pointer; border-bottom: 3px solid transparent;
+    transition: all .2s; white-space: nowrap;
+  }
+  .tab:hover { color: var(--verde); }
+  .tab.active { color: var(--verde); border-bottom-color: var(--verde); }
+
+  /* ===== MAIN ===== */
+  main {
+    max-width: 900px; margin: 0 auto;
+    padding: 28px 16px 60px;
+  }
+
+  /* ===== PANEL ===== */
+  .panel { display: none; animation: fadeUp .35s ease both; }
+  .panel.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(14px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--gris);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    transition: border-color .2s;
+  }
+  .card:hover { border-color: rgba(0,200,83,.3); }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: #fff; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .icon {
+    font-size: 20px; width: 36px; height: 36px;
+    background: rgba(0,200,83,.12); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .card p, .card li {
+    font-size: 14px; line-height: 1.65;
+    color: var(--gris-c); margin-bottom: 6px;
+  }
+  .card ul { padding-left: 18px; }
+  .card strong { color: var(--blanco); }
+
+  /* HIGHLIGHT BOXES */
+  .hl {
+    border-radius: 10px; padding: 14px 16px;
+    margin: 12px 0; font-size: 14px; line-height: 1.6;
+  }
+  .hl-verde  { background: rgba(0,200,83,.1);  border-left: 3px solid var(--verde);  color: var(--blanco); }
+  .hl-naranja{ background: rgba(255,109,0,.1); border-left: 3px solid var(--naranja); color: var(--blanco); }
+  .hl-rojo   { background: rgba(211,47,47,.12);border-left: 3px solid var(--rojo);   color: var(--blanco); }
+  .hl-azul   { background: rgba(21,101,192,.12);border-left: 3px solid var(--azul);  color: var(--blanco); }
+
+  /* GRID 2 COL */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+  @media(max-width:540px){ .grid2 { grid-template-columns: 1fr; } }
+
+  .stat-card {
+    background: var(--gris);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 14px; padding: 18px 16px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px; font-weight: 900;
+    color: var(--verde); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 13px; color: var(--gris-c); font-weight: 600; }
+
+  /* CALCULADORA */
+  .form-group { margin-bottom: 16px; }
+  label { font-size: 13px; font-weight: 600; color: var(--gris-c);
+    display: block; margin-bottom: 6px; }
+  input, select {
+    width: 100%;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px; color: #fff;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px; padding: 11px 14px;
+    outline: none; transition: border-color .2s;
+  }
+  input:focus, select:focus { border-color: var(--verde); }
+  select option { background: var(--gris); }
+  .btn {
+    display: block; width: 100%;
+    background: var(--verde); color: var(--negro);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 15px; font-weight: 700;
+    border: none; border-radius: 10px;
+    padding: 13px; cursor: pointer;
+    transition: background .2s, transform .1s;
+    letter-spacing: .3px;
+  }
+  .btn:hover { background: #00E676; }
+  .btn:active { transform: scale(.98); }
+  #resultado {
+    display: none; margin-top: 18px;
+    border-radius: 12px; overflow: hidden;
+  }
+  .res-header {
+    background: var(--verde-d); padding: 14px 18px;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 700; color: #fff;
+  }
+  .res-body {
+    background: rgba(0,200,83,.07);
+    border: 1px solid rgba(0,200,83,.2);
+    border-top: none; padding: 16px 18px;
+  }
+  .res-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.06);
+    font-size: 14px; gap: 12px;
+  }
+  .res-row:last-child { border-bottom: none; }
+  .res-row-label { color: var(--gris-c); flex: 1; }
+  .res-row-val { font-weight: 700; color: #fff; text-align: right; }
+  .veredicto {
+    margin-top: 14px; border-radius: 10px;
+    padding: 14px 16px; font-size: 14px; font-weight: 600;
+  }
+
+  /* PASOS */
+  .paso {
+    display: flex; gap: 16px; margin-bottom: 14px;
+    background: var(--gris);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 14px; padding: 16px;
+  }
+  .paso-num {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--verde); color: var(--negro);
+    font-weight: 900; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .paso-cont h3 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .paso-cont p  { font-size: 13px; color: var(--gris-c); line-height: 1.55; }
+
+  /* ACCORDION */
+  .acc { margin-bottom: 10px; }
+  .acc-head {
+    width: 100%; background: var(--gris);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 10px; color: #fff;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 14px; font-weight: 600;
+    text-align: left; padding: 14px 16px;
+    cursor: pointer; display: flex; justify-content: space-between;
+    align-items: center; transition: border-color .2s;
+  }
+  .acc-head:hover { border-color: rgba(0,200,83,.35); }
+  .acc-arrow { transition: transform .3s; font-size: 12px; color: var(--verde); }
+  .acc-head.open .acc-arrow { transform: rotate(180deg); }
+  .acc-body {
+    display: none; background: rgba(0,200,83,.04);
+    border: 1px solid rgba(0,200,83,.15);
+    border-top: none; border-radius: 0 0 10px 10px;
+    padding: 14px 16px; font-size: 13px;
+    color: var(--gris-c); line-height: 1.65;
+  }
+  .acc-body p { margin-bottom: 8px; }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    background: rgba(255,109,0,.08);
+    border: 1px solid rgba(255,109,0,.25);
+    border-radius: 12px; padding: 14px 16px;
+    font-size: 12px; color: var(--gris-c);
+    line-height: 1.6; margin-top: 24px;
+  }
+  .disclaimer strong { color: var(--naranja); }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 20px 16px 30px;
+    font-size: 11px; color: var(--gris-m);
+    border-top: 1px solid rgba(255,255,255,.06);
+    max-width: 900px; margin: 0 auto;
+  }
+  footer span { color: var(--verde); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="badge-ley">⚡ Servicios Públicos — Colombia</div>
+    <h1>Tus Deudas de<br><span>Servicios Públicos</span><br>y tus Derechos</h1>
+    <p class="header-sub">Guía práctica basada en la <strong style="color:#fff">Ley 1564 de 2012</strong> (Código General del Proceso), Ley 142 de 1994 y el Código Civil Colombiano.</p>
+    <div class="reloj">
+      <div class="reloj-dot"></div>
+      <span id="reloj-txt">Cargando hora…</span>
+    </div>
+  </div>
+</header>
+
+<!-- TABS -->
+<div class="nav-wrap">
+  <nav>
+    <button class="tab active" onclick="showTab('inicio',this)">📋 Inicio</button>
+    <button class="tab" onclick="showTab('prescripcion',this)">⏳ Prescripción</button>
+    <button class="tab" onclick="showTab('calculadora',this)">🧮 Calculadora</button>
+    <button class="tab" onclick="showTab('insolvencia',this)">🏦 Insolvencia</button>
+    <button class="tab" onclick="showTab('pasos',this)">📌 ¿Qué hacer?</button>
+    <button class="tab" onclick="showTab('faq',this)">❓ Preguntas</button>
+  </nav>
+</div>
+
+<main>
+
+  <!-- ===== INICIO ===== -->
+  <div class="panel active" id="panel-inicio">
+
+    <div class="grid2">
+      <div class="stat-card">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Años para prescripción<br>acción ejecutiva</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10</div>
+        <div class="stat-label">Años máximo acción<br>ordinaria total</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon">⚡</div>¿De qué trata esta app?</div>
+      <p>Millones de colombianos tienen deudas con empresas de energía, agua, gas o telefonía. Esta herramienta explica qué dice la ley sobre esas deudas, cuándo prescriben, cómo funciona la negociación de deudas y qué pasos puedes seguir.</p>
+      <div class="hl hl-verde">
+        <strong>Ley 1564 de 2012 — Código General del Proceso:</strong> Define el proceso ejecutivo para cobrar facturas (Art. 422), los procedimientos de insolvencia para personas naturales (Art. 531–576) y las reglas de prescripción.
+      </div>
+      <div class="hl hl-azul">
+        <strong>Ley 142 de 1994:</strong> Regula los servicios públicos domiciliarios. El Art. 130 establece que las deudas pueden cobrarse ejecutivamente o por jurisdicción coactiva.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon">📄</div>La factura como título ejecutivo</div>
+      <p>Según el <strong>Art. 422 de la Ley 1564 de 2012</strong>, una factura de servicios públicos es un <strong>título ejecutivo</strong> porque contiene una obligación clara, expresa y exigible. Eso significa que la empresa puede demandarte directamente sin necesidad de un proceso largo.</p>
+      <p>Sin embargo, ese derecho a cobrar <strong>también tiene un límite en el tiempo</strong>: la prescripción.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon">🛡️</div>Tus derechos básicos</div>
+      <ul>
+        <li>Recibir facturas claras y detalladas con el estado de tu cuenta.</li>
+        <li>La empresa <strong>NO puede cobrar valores no facturados</strong> por error u omisión, salvo fraude comprobado.</li>
+        <li>Si ingresas a un proceso de insolvencia (negociación de deudas), los servicios públicos <strong>no pueden suspenderse</strong> en tu casa o lugar de trabajo por deudas anteriores.</li>
+        <li>Puedes alegar prescripción si han pasado los tiempos legales y la deuda no fue cobrada a tiempo.</li>
+      </ul>
+    </div>
+
+  </div><!-- /inicio -->
+
+  <!-- ===== PRESCRIPCIÓN ===== -->
+  <div class="panel" id="panel-prescripcion">
+
+    <div class="card">
+      <div class="card-title"><div class="icon">⏳</div>¿Qué es la prescripción?</div>
+      <p>La prescripción es un modo de extinción de las obligaciones. Si la empresa prestadora <strong>no cobra la deuda dentro del tiempo que la ley le da</strong>, pierde el derecho a exigirte el pago judicialmente.</p>
+      <div class="hl hl-naranja">
+        ⚠️ <strong>Importante:</strong> La prescripción NO opera automáticamente. Debes <strong>alegarla</strong> tú (o tu abogado) ante el juez cuando la empresa intente cobrarte. Si no la aleas, el juez no la aplica de oficio.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon">📅</div>Plazos aplicables a servicios públicos</div>
+
+      <div class="hl hl-verde">
+        <strong>5 años — Acción Ejecutiva</strong><br>
+        Art. 2536 Código Civil (mod. Ley 791/2002). La empresa tiene 5 años desde que la factura fue exigible para demandarte ejecutivamente. Después de 5 años, la acción ejecutiva prescribe.
+      </div>
+
+      <div class="hl hl-azul">
+        <strong>10 años — Acción Ordinaria</strong><br>
+        Pasados los 5 años de ejecutiva, si no prescribió, la acción se convierte en ordinaria por otros 5 años. Después de 10 años totales, <strong>ninguna acción puede prosperar</strong>.
+      </div>
+
+      <div class="hl hl-rojo">
+        <strong>Facturas viejas de 2014 o antes:</strong><br>
+        Si la deuda viene de facturas anteriores a 2019 y nunca fue cobrada judicialmente, muy probablemente ya prescribió la acción ejecutiva. Consulta un abogado.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon">🔄</div>¿Qué interrumpe la prescripción?</div>
+      <p>La empresa puede "reiniciar el contador" si:</p>
+      <ul>
+        <li>Te <strong>notifica una demanda ejecutiva</strong> dentro del plazo.</li>
+        <li>Hay una <strong>comunicación de requerimiento de pago</strong> reconocida.</li>
+        <li>El deudor <strong>reconoce la deuda</strong> o hace un pago parcial.</li>
+        <li>El deudor ingresa a un proceso de <strong>insolvencia</strong> (negociación de deudas): ahí la prescripción se interrumpe automáticamente (Art. 543, Ley 1564).</li>
+      </ul>
+      <p style="margin-top:8px;">Una vez interrumpida, el término <strong>comienza de cero</strong>.</p>
+    </div>
+
+  </div><!-- /prescripcion -->
+
+  <!-- ===== CALCULADORA ===== -->
+  <div class="panel" id="panel-calculadora">
+
+    <div class="card">
+      <div class="card-title"><div class="icon">🧮</div>Calculadora de Prescripción</div>
+      <p style="margin-bottom:16px;font-size:13px;">Ingresa la fecha de la factura impagada y te diremos el estado de la prescripción según la ley colombiana.</p>
+
+      <div class="form-group">
+        <label>Fecha de vencimiento de la factura</label>
+        <input type="date" id="fechaFactura">
+      </div>
+
+      <div class="form-group">
+        <label>Tipo de servicio</label>
+        <select id="tipoServicio">
+          <option value="energia">Energía eléctrica</option>
+          <option value="agua">Agua / Acueducto</option>
+          <option value="gas">Gas natural</option>
+          <option value="telefonia">Telefonía / Internet</option>
+          <option value="aseo">Aseo</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>¿Has recibido notificación de demanda judicial?</label>
+        <select id="demandaJudicial">
+          <option value="no">No, nunca</option>
+          <option value="si">Sí, fui notificado</option>
+          <option value="noRecuerdo">No estoy seguro</option>
+        </select>
+      </div>
+
+      <button class="btn" onclick="calcular()">Calcular estado de la deuda</button>
+
+      <div id="resultado">
+        <div class="res-header">📊 Resultado del análisis</div>
+        <div class="res-body" id="res-body"></div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>⚠️ Aviso legal:</strong> Esta calculadora es orientativa. No constituye asesoría jurídica. Para decisiones legales importantes, consulta siempre a un abogado especializado en servicios públicos o derecho civil.
+      </div>
+    </div>
+
+  </div><!-- /calculadora -->
+
+  <!-- ===== INSOLVENCIA ===== -->
+  <div class="panel" id="panel-insolvencia">
+
+    <div class="card">
+      <div class="card-title"><div class="icon">🏦</div>Insolvencia de Persona Natural (Art. 531–576 Ley 1564)</div>
+      <p>Si tienes múltiples deudas que no puedes pagar (incluyendo servicios públicos), la Ley 1564 de 2012 creó un sistema especial de <strong>negociación de deudas</strong> para personas naturales no comerciantes.</p>
+      <div class="hl hl-verde">
+        <strong>¿Quién puede acceder?</strong><br>
+        Cualquier persona natural no comerciante que no pueda cumplir con sus obligaciones y lleve más de 90 días en mora con al menos 2 acreedores, cuyas deudas representen más del 50% de su pasivo total.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon">✅</div>Efectos clave al aceptar la negociación</div>
+      <ul style="margin-bottom:12px;">
+        <li>Se <strong>suspenden todos los procesos ejecutivos</strong> en curso.</li>
+        <li>Los servicios públicos <strong>NO pueden suspenderse</strong> en tu hogar o trabajo por deudas anteriores a la aceptación.</li>
+        <li>Se interrumpe el término de prescripción de todas las deudas.</li>
+        <li>El deudor debe presentar lista completa de deudas, bienes y procesos en curso en <strong>5 días</strong>.</li>
+        <li>Deudas de servicios generadas <em>después</em> de la aceptación se pagan normalmente como gastos de administración.</li>
+      </ul>
+      <div class="hl hl-naranja">
+        Deudas anteriores (impuestos, cuotas, servicios) solo pueden exigirse por las acreencias <strong>posteriores</strong> a la aceptación del trámite. Las anteriores quedan sujetas al acuerdo.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon">🏛️</div>¿Dónde tramitarlo?</div>
+      <ul>
+        <li><strong>Centros de Conciliación públicos y consultorios jurídicos:</strong> <span style="color:var(--verde)">GRATUITO</span> (desde enero 2026 debe estar disponible en todos, según Ley 2445/2025).</li>
+        <li><strong>Notarías y centros privados:</strong> Pueden cobrar tarifas reglamentadas.</li>
+        <li><strong>Jurisdicción ordinaria civil:</strong> Ante el juez competente (Art. 534).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="icon">📋</div>Documentos que necesitas</div>
+      <ul>
+        <li>Relación de todas tus deudas (montos, acreedores, fechas).</li>
+        <li>Relación de tus bienes (muebles, inmuebles, vehículos, cuentas).</li>
+        <li>Procesos judiciales activos en tu contra.</li>
+        <li>Identificación personal vigente.</li>
+        <li>Facturas pendientes de pago (servicios públicos, créditos, etc.).</li>
+      </ul>
+    </div>
+
+  </div><!-- /insolvencia -->
+
+  <!-- ===== PASOS ===== -->
+  <div class="panel" id="panel-pasos">
+
+    <div class="card">
+      <div class="card-title"><div class="icon">📌</div>¿Qué hacer si tienes una deuda grande?</div>
+      <p style="margin-bottom:16px;font-size:13px;">Sigue estos pasos según tu situación:</p>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num">1</div>
+      <div class="paso-cont">
+        <h3>Identifica todas tus deudas</h3>
+        <p>Reúne todas las facturas pendientes. Anota empresa, monto, fecha de vencimiento y si has recibido alguna notificación judicial.</p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num">2</div>
+      <div class="paso-cont">
+        <h3>Verifica posible prescripción</h3>
+        <p>Usa la calculadora de esta app. Si hay facturas con más de 5 años sin cobro judicial, podrían estar prescritas. Anota esas fechas.</p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num">3</div>
+      <div class="paso-cont">
+        <h3>Consulta un abogado o consultorio jurídico</h3>
+        <p>Antes de cualquier acción, busca asesoría en un consultorio jurídico universitario (gratis) o un abogado de servicios públicos. Lleva todas las facturas y notificaciones.</p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num">4</div>
+      <div class="paso-cont">
+        <h3>Evalúa la negociación directa con la empresa</h3>
+        <p>Muchas empresas de servicios públicos ofrecen acuerdos de pago, financiación o descuentos de intereses. Negocia ANTES de que llegue una demanda.</p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num">5</div>
+      <div class="paso-cont">
+        <h3>Considera el proceso de insolvencia si tienes múltiples deudas</h3>
+        <p>Si debes a varias empresas y no puedes pagar, el trámite de negociación de deudas (Ley 1564, Art. 531) puede darte protección y una salida ordenada.</p>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num">6</div>
+      <div class="paso-cont">
+        <h3>Si te demandan, contesta a tiempo</h3>
+        <p>Si recibes notificación de demanda ejecutiva, tienes un plazo para contestar. Alega la prescripción si aplica. No ignorar la notificación es crucial.</p>
+      </div>
+    </div>
+
+    <div class="hl hl-rojo" style="margin-top:8px;">
+      🚨 <strong>¡No ignores notificaciones judiciales!</strong> Si no contestas una demanda, el juez puede ordenar embargos automáticamente.
+    </div>
+
+  </div><!-- /pasos -->
+
+  <!-- ===== FAQ ===== -->
+  <div class="panel" id="panel-faq">
+
+    <div class="card">
+      <div class="card-title"><div class="icon">❓</div>Preguntas Frecuentes</div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">
+        ¿Pueden cortarme el servicio si no pago?
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>Sí, las empresas tienen derecho a suspender el servicio por mora en el pago. Sin embargo, si estás en un proceso de <strong>insolvencia o negociación de deudas</strong> aceptado por un juez o conciliador, <strong>NO pueden suspender el servicio en tu casa o lugar de trabajo</strong> por deudas anteriores al proceso (Art. 543 y 545, Ley 1564).</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">
+        ¿Pueden reportarme a centrales de riesgo (DataCrédito)?
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>Sí. Las empresas pueden reportar la mora a centrales de riesgo. Sin embargo, ese reporte también tiene límites: según la Ley 1266 de 2008, los datos negativos <strong>caducan</strong> después de cierto tiempo (el doble del tiempo en mora, con un máximo de 4 años desde que pagas). Si ya prescribió la deuda, puedes solicitar corrección del reporte.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">
+        ¿La prescripción me libera de pagar?
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>La prescripción extingue la <strong>acción judicial</strong> para cobrarla, no necesariamente la obligación moral. Sin embargo, legalmente, si prescribe, la empresa <strong>no puede forzarte a pagar por vía judicial</strong>. Debes alegar la prescripción expresamente ante el juez; si no lo haces, el proceso puede seguir adelante.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">
+        ¿Qué pasa si hago un pago parcial de una deuda vieja?
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>Cuidado: si haces un pago parcial o reconoces la deuda de cualquier forma, <strong>estás interrumpiendo la prescripción</strong>. El contador vuelve a cero. Antes de hacer cualquier pago sobre deudas antiguas, verifica si ya estaban prescritas.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">
+        ¿Cuánto cuesta el proceso de negociación de deudas?
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p>En centros de conciliación públicos, consultorios jurídicos universitarios y entidades del Estado: <strong>GRATUITO</strong> (Art. 535, Ley 1564, modificado por Ley 2445 de 2025). En notarías y centros privados pueden cobrarse tarifas reglamentadas por el Gobierno Nacional. Las expensas de comunicaciones y secretariales corren por cuenta del solicitante.</p>
+      </div>
+    </div>
+
+    <div class="acc">
+      <button class="acc-head" onclick="toggleAcc(this)">
+        ¿Qué diferencia hay entre Ley 1564 y Ley 142?
+        <span class="acc-arrow">▼</span>
+      </button>
+      <div class="acc-body">
+        <p><strong>Ley 142 de 1994:</strong> Regula el régimen general de servicios públicos domiciliarios: cómo operan las empresas, derechos y deberes de usuarios, facturación, cobros permitidos.<br><br>
+        <strong>Ley 1564 de 2012 (Código General del Proceso):</strong> Define los procedimientos judiciales: cómo se cobran las deudas (proceso ejecutivo, Art. 422), qué es un título ejecutivo, y cómo funciona la insolvencia de persona natural (Art. 531–576) para quienes no pueden pagar.</p>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      <strong>⚠️ Disclaimer legal:</strong> Esta aplicación tiene propósito informativo y educativo. No reemplaza la asesoría jurídica profesional. Las leyes pueden actualizarse. Para casos específicos, siempre consulta un abogado habilitado o un consultorio jurídico.
+    </div>
+
+  </div><!-- /faq -->
+
+</main>
+
+<footer>
+  Desarrollada por <span>Vibras Positivas HM</span> — Derechos de Autor Reservados
+</footer>
+
+<script>
+  // ===== RELOJ COLOMBIA (UTC-5) =====
+  function updateClock() {
+    const now = new Date();
+    const col = new Date(now.toLocaleString('en-US', { timeZone: 'America/Bogota' }));
+    const dias = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    const meses = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+    const dia = dias[col.getDay()];
+    const fecha = `${dia} ${col.getDate()} ${meses[col.getMonth()]} ${col.getFullYear()}`;
+    const h = String(col.getHours()).padStart(2,'0');
+    const m = String(col.getMinutes()).padStart(2,'0');
+    const s = String(col.getSeconds()).padStart(2,'0');
+    document.getElementById('reloj-txt').textContent = `🇨🇴 ${fecha} — ${h}:${m}:${s}`;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // ===== TABS =====
+  function showTab(id, btn) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // ===== ACCORDION =====
+  function toggleAcc(btn) {
+    const body = btn.nextElementSibling;
+    const open = btn.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.acc-head').forEach(b => {
+      b.classList.remove('open');
+      b.nextElementSibling.style.display = 'none';
+    });
+    if (!open) {
+      btn.classList.add('open');
+      body.style.display = 'block';
+    }
+  }
+
+  // ===== CALCULADORA =====
+  function calcular() {
+    const fechaVal = document.getElementById('fechaFactura').value;
+    const servicio = document.getElementById('tipoServicio');
+    const demanda = document.getElementById('demandaJudicial').value;
+    const servicioTxt = servicio.options[servicio.selectedIndex].text;
+
+    if (!fechaVal) {
+      alert('Por favor ingresa la fecha de vencimiento de la factura.');
+      return;
+    }
+
+    const hoy = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Bogota' }));
+    const factura = new Date(fechaVal + 'T00:00:00');
+    const diasTranscurridos = Math.floor((hoy - factura) / (1000 * 60 * 60 * 24));
+    const aniosTranscurridos = diasTranscurridos / 365;
+
+    const fechaPresEjec = new Date(factura);
+    fechaPresEjec.setFullYear(fechaPresEjec.getFullYear() + 5);
+    const fechaPresOrdin = new Date(factura);
+    fechaPresOrdin.setFullYear(fechaPresOrdin.getFullYear() + 10);
+
+    const fmtFecha = (d) => d.toLocaleDateString('es-CO', { day:'2-digit', month:'long', year:'numeric', timeZone:'America/Bogota' });
+
+    let veredicto = '';
+    let verClass = '';
+
+    if (demanda === 'si') {
+      veredicto = '⚠️ Dado que fuiste notificado de una demanda judicial, la prescripción pudo haberse interrumpido. El término se reiniciaría desde esa notificación. Consulta un abogado con la fecha exacta de la notificación.';
+      verClass = 'hl hl-naranja veredicto';
+    } else if (aniosTranscurridos >= 10) {
+      veredicto = '✅ Han pasado más de 10 años. Tanto la acción ejecutiva como la ordinaria probablemente han prescrito. Ninguna acción judicial debería prosperar. Alega la prescripción si la empresa intenta cobrar.';
+      verClass = 'hl hl-verde veredicto';
+    } else if (aniosTranscurridos >= 5) {
+      veredicto = '⚠️ Han pasado más de 5 años. La acción ejecutiva probablemente ha prescrito. Sin embargo, la empresa podría intentar una acción ordinaria hasta los 10 años. Alega la prescripción ejecutiva si hay demanda.';
+      verClass = 'hl hl-naranja veredicto';
+    } else if (aniosTranscurridos >= 4) {
+      veredicto = '🔴 Quedan menos de 12 meses para la prescripción ejecutiva. La empresa aún puede demandarte. Considera negociar directamente o consultar sobre el trámite de insolvencia.';
+      verClass = 'hl hl-rojo veredicto';
+    } else {
+      veredicto = '🔴 La deuda está dentro del término ejecutivo vigente (menos de 5 años). La empresa puede demandarte en cualquier momento. Negocia el pago o busca asesoría legal.';
+      verClass = 'hl hl-rojo veredicto';
+    }
+
+    const restanteEjec = Math.max(0, Math.ceil(fechaPresEjec - hoy) / (1000 * 60 * 60 * 24));
+    const restanteOrdin = Math.max(0, Math.ceil(fechaPresOrdin - hoy) / (1000 * 60 * 60 * 24));
+
+    const bodyEl = document.getElementById('res-body');
+    bodyEl.innerHTML = `
+      <div class="res-row">
+        <span class="res-row-label">Servicio</span>
+        <span class="res-row-val">${servicioTxt}</span>
+      </div>
+      <div class="res-row">
+        <span class="res-row-label">Fecha de vencimiento</span>
+        <span class="res-row-val">${fmtFecha(factura)}</span>
+      </div>
+      <div class="res-row">
+        <span class="res-row-label">Días transcurridos</span>
+        <span class="res-row-val">${diasTranscurridos.toLocaleString('es-CO')} días (${aniosTranscurridos.toFixed(1)} años)</span>
+      </div>
+      <div class="res-row">
+        <span class="res-row-label">Prescripción acción ejecutiva</span>
+        <span class="res-row-val">${fmtFecha(fechaPresEjec)}${aniosTranscurridos>=5?' ✅ VENCIDA':' (faltan '+Math.ceil(restanteEjec)+' días)'}</span>
+      </div>
+      <div class="res-row">
+        <span class="res-row-label">Prescripción acción ordinaria</span>
+        <span class="res-row-val">${fmtFecha(fechaPresOrdin)}${aniosTranscurridos>=10?' ✅ VENCIDA':' (faltan '+Math.ceil(restanteOrdin)+' días)'}</span>
+      </div>
+      <div class="res-row">
+        <span class="res-row-label">¿Demanda notificada?</span>
+        <span class="res-row-val">${demanda==='si'?'Sí ⚠️':demanda==='noRecuerdo'?'No seguro':'No'}</span>
+      </div>
+      <div class="${verClass}">${veredicto}</div>
+    `;
+
+    document.getElementById('resultado').style.display = 'block';
+    document.getElementById('resultado').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+</script>
+</body>
+</html>
